@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KPI</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-content">
+        <h1>KPI</h1>
+        <p class="subtitle">Upload a CSV with names in the first column and monthly KPI scores in the rest</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <section class="upload-section" id="upload-section">
+        <label class="upload-zone" for="csv-input" id="upload-zone">
+          <div class="upload-icon" aria-hidden="true">↑</div>
+          <span class="upload-title">Drop your CSV here</span>
+          <span class="upload-hint">or click to browse</span>
+          <span class="upload-format">Name, 3/2025, 4/2025, 5/2025 …</span>
+          <input type="file" id="csv-input" accept=".csv,text/csv" hidden>
+        </label>
+        <button type="button" class="btn-demo" id="demo-btn">Try demo data</button>
+      </section>
+
+      <section class="data-section hidden" id="data-section">
+        <div class="data-toolbar">
+          <div class="file-info">
+            <span class="file-label">File</span>
+            <span class="file-name" id="file-name">—</span>
+            <span class="meta-count" id="meta-count"></span>
+          </div>
+          <button type="button" class="btn-secondary" id="reset-btn">Upload another file</button>
+        </div>
+
+        <section class="chart-section">
+          <div class="chart-header">
+            <div class="chart-title-group">
+              <h2 class="chart-title">Monthly ranking</h2>
+              <span class="chart-month" id="chart-month">—</span>
+            </div>
+            <span class="chart-progress" id="chart-progress"></span>
+          </div>
+          <div class="chart-stage" id="chart-stage">
+            <div class="chart-bars" id="chart-bars"></div>
+          </div>
+
+          <div class="playback-controls hidden" id="playback-controls">
+            <button type="button" class="playback-btn" id="play-pause-btn" aria-label="Play">▶</button>
+            <div class="scrubber-wrap" id="scrubber-wrap">
+              <div class="scrubber-track" aria-hidden="true"></div>
+              <div class="scrubber-ticks" id="scrubber-ticks"></div>
+              <div
+                class="scrubber-rail"
+                id="scrubber-rail"
+                role="slider"
+                aria-label="Timeline scrubber"
+                aria-valuemin="0"
+                aria-valuemax="0"
+                aria-valuenow="0"
+                tabindex="0"
+              >
+                <div class="scrubber-thumb" id="scrubber-thumb"></div>
+              </div>
+            </div>
+            <span class="scrubber-time" id="scrubber-time">—</span>
+          </div>
+        </section>
+
+        <div class="table-wrapper">
+          <table class="data-table" id="data-table">
+            <thead id="table-head"></thead>
+            <tbody id="table-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="empty-state hidden" id="empty-state">
+        <p>No data rows found in this CSV file.</p>
+      </section>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="demo-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
